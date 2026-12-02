@@ -37,12 +37,13 @@ tasks:
     - echo 'Creating migration file for {{.NAME}}...'
     - tern new -m ./internal/database/migrations {{.NAME}}
 
+  
   migrations:up:
     desc: apply all up database migrations
-    deps: [ confirm ]
+    prompt: Are you sure you want to run database migrations?
     cmds:
-    - echo 'Running up migrations...'
-    - tern migrate -m ./internal/database/migrations --conn-string {{.TASKER_DB_DSN}}
+      - echo 'Running up migrations...'
+      - tern migrate -m ./internal/database/migrations --conn-string "{{.TASKER_DB_DSN}}"
 
   tidy:
     desc: format all .go files, and tidy and vendor module dependencies
