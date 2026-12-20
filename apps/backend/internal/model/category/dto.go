@@ -8,6 +8,8 @@ import (
 // ----------------------------------------------------
 type AddCategoryPayload struct {
 	Name string `json:"name" validate:"required,min=2,max=100"`
+	Color string `json:"color" validate:"required,min=1,max=20"`
+	Description *string `json:"description" validate:"omitempty,min=1,max=255"`
 }
 
 func (p *AddCategoryPayload) Validate() error {
@@ -17,7 +19,10 @@ func (p *AddCategoryPayload) Validate() error {
 
 // ----------------------------------------------------
 type UpdateCategoryPayload struct {
+	ID uuid.UUID `json:"id" validate:"required,uuid"`
 	Name *string `json:"name" validate:"omitempty,min=2,max=100"`
+	Color *string `json:"color" validate:"omitempty,min=1,max=20"`
+	Description *string `json:"description" validate:"omitempty,min=1,max=255"`
 }
 
 func (p *UpdateCategoryPayload) Validate() error {
